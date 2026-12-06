@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Administração Pública: ranking de cursos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="shapes" aria-hidden="true"></div><div class="hero-in">
+<h1>Bacharelado em Administração Pública</h1>
+<p class="sub">24 alternativas em instituições públicas, comparadas por 5 critérios. Ajuste os pesos e o método para ver a ordem mudar.</p>
+</div></header>
+<main>
+<section class="panel">
+ <div class="row"><span class="lbl">Método de ranqueamento</span>
+  <div class="seg" role="group" aria-label="Método de ranqueamento">
+  <button class="chip" data-m="soma" aria-pressed="true">Soma Ponderada</button>
+  <button class="chip" data-m="topsis" aria-pressed="false">TOPSIS</button></div></div>
+ <div class="row"><span class="lbl">Pesos dos critérios</span>
+  <div class="seg" role="group" aria-label="Pesos dos critérios">
+  <button class="chip" data-p="swing" aria-pressed="true">SWING (padrão)</button>
+  <button class="chip" data-p="roc" aria-pressed="false">ROC</button>
+  <button class="chip" data-p="igual" aria-pressed="false">Pesos iguais</button>
+  <button class="chip" data-p="custom" aria-pressed="false">Personalizado</button></div></div>
+ <div class="sl"><span>Nota do ENADE</span><input type="range" min="0" max="100" step="0.1"><output></output></div>
+ <div class="sl"><span>Relação candidato-vaga</span><input type="range" min="0" max="100" step="0.1"><output></output></div>
+ <div class="sl"><span>Quantidade de vagas</span><input type="range" min="0" max="100" step="0.1"><output></output></div>
+ <div class="sl"><span>Custo de vida no município</span><input type="range" min="0" max="100" step="0.1"><output></output></div>
+ <div class="sl"><span>Tempo de existência do curso</span><input type="range" min="0" max="100" step="0.1"><output></output></div>
+ <p class="note">Os pesos são sempre convertidos para somar 100%. Mais é melhor em ENADE, vagas e tempo de existência; menos é melhor em candidato-vaga e custo de vida.</p>
+</section>
+<div class="grid2" style="margin-bottom:12px">
+ <input type="search" id="q" placeholder="Buscar instituição ou cidade" aria-label="Buscar instituição ou cidade">
+ <select id="uf" aria-label="Filtrar por estado"><option value="">Todos os estados</option></select>
+</div>
+<p class="note" id="count" style="margin:0 0 12px"></p>
+<div id="list"></div>
+<button class="btn more" id="more" hidden>Mostrar mais</button>
+<p class="note" style="margin-top:20px">Posições calculadas sobre as 24 alternativas, mesmo com filtro. A pontuação vai de 0 a 100 (Soma Ponderada) ou é o índice de proximidade em % (TOPSIS). O TOPSIS segue a fórmula da planilha do grupo. Curso sem histórico no ENADE conta como nota 0. A Unesp de Araraquara aparece duas vezes por serem duas alternativas distintas (integral e noturno), com dados idênticos na planilha. As barras mostram a nota normalizada de 0 a 100% em cada critério (100% = melhor valor entre as 24 alternativas).</p>
+</main>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
